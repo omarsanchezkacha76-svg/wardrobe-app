@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1600" />
+<title>myCloset</title>
+<meta name="ext-resource-dependency" content="assets/mycloset_logo.png" data-resource-id="logo" />
+<template id="__bundler_thumbnail" data-bg-color="#F6F5F2">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#F6F5F2"/>
+    <g stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M600 300 L600 280 a16 16 0 1 1 16 16" />
+      <path d="M600 300 L420 450 L780 450 Z" />
+      <line x1="420" y1="450" x2="780" y2="450" />
+    </g>
+    <text x="600" y="540" text-anchor="middle" font-family="Playfair Display, Didot, Georgia, serif" font-style="italic" font-size="56" fill="#000">myCloset</text>
+    <line x1="560" y1="560" x2="640" y2="560" stroke="#000" stroke-width="1.5"/>
+  </svg>
+</template>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; background: #F6F5F2; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #111; }
+  * { box-sizing: border-box; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  button { font-family: inherit; }
+  .phone-shell {
+    width: 390px; height: 844px; border-radius: 44px; overflow: hidden;
+    position: relative; background: #fff;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.08);
+  }
+  .phone-shell::before {
+    content: ''; position: absolute; top: 10px; left: 50%;
+    transform: translateX(-50%); width: 120px; height: 34px;
+    border-radius: 22px; background: #000; z-index: 60;
+  }
+  .screen-label {
+    font-family: "Inter", sans-serif; font-size: 10px; letter-spacing: 0.22em;
+    color: #999; text-transform: uppercase; margin-bottom: 18px;
+  }
+  .screen-label .num {
+    font-family: "Playfair Display", serif; font-style: italic;
+    color: #000; font-size: 22px; letter-spacing: 0;
+    display: block; margin-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="screens.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+function Phone({ children }) {
+  return <div className="phone-shell" data-screen-label>{children}</div>;
+}
+
+// Wrap a screen with a Phone + a little intro label above
+function Frame({ num, title, sub, children }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+      <div className="screen-label">
+        <span className="num">{num}</span>
+        {title}{sub ? <span style={{ color: '#999' }}> · {sub}</span> : null}
+      </div>
+      <Phone>{children}</Phone>
+    </div>
+  );
+}
+
+function App() {
+  // Each phone maintains its own independent nav state so the canvas
+  // feels like 6 live app instances, each at a different moment.
+
+  // Closet
+  const Closet = () => {
+    const [tab, setTab] = React.useState('closet');
+    return (
+      <div data-screen-label="01 Armario" style={{ position: 'absolute', inset: 0 }}>
+        <window.ClosetScreen active={tab} onTab={setTab} />
+      </div>
+    );
+  };
+
+  // Scanner
+  const Scanner = () => {
+    const [tab, setTab] = React.useState('scan');
+    return (
+      <div data-screen-label="02 Escaner" style={{ position: 'absolute', inset: 0 }}>
+        <window.ScannerScreen active={tab} onTab={setTab} onCancel={() => {}} onDetected={() => {}} />
+      </div>
+    );
+  };
+
+  // Result
+  const Result = () => {
+    const [tab, setTab] = React.useState('scan');
+    return (
+      <div data-screen-label="03 Resultado" style={{ position: 'absolute', inset: 0 }}>
+        <window.ScanResultScreen active={tab} onTab={setTab} onBack={() => {}} onOpen3D={() => {}} onAdd={() => {}} />
+      </div>
+    );
+  };
+
+  // 3D
+  const ThreeD = () => {
+    const [tab, setTab] = React.useState('scan');
+    return (
+      <div data-screen-label="04 Visor 3D" style={{ position: 'absolute', inset: 0 }}>
+        <window.ThreeDViewer active={tab} onTab={setTab} onBack={() => {}} />
+      </div>
+    );
+  };
+
+  // Outfits
+  const Outfits = () => {
+    const [tab, setTab] = React.useState('outfits');
+    return (
+      <div data-screen-label="05 Outfits" style={{ position: 'absolute', inset: 0 }}>
+        <window.OutfitsScreen active={tab} onTab={setTab} />
+      </div>
+    );
+  };
+
+  // Profile
+  const Profile = () => {
+    const [tab, setTab] = React.useState('profile');
+    return (
+      <div data-screen-label="06 Perfil" style={{ position: 'absolute', inset: 0 }}>
+        <window.ProfileScreen active={tab} onTab={setTab} />
+      </div>
+    );
+  };
+
+  return (
+    <window.DesignCanvas>
+      <window.DCSection id="mycloset" title="myCloset" subtitle="Editorial minimal · 6 pantallas · 390×844">
+        <window.DCArtboard id="s1" label="01 · Armario"      width={390} height={844}><Closet /></window.DCArtboard>
+        <window.DCArtboard id="s2" label="02 · Escáner"      width={390} height={844}><Scanner /></window.DCArtboard>
+        <window.DCArtboard id="s3" label="03 · Resultado"    width={390} height={844}><Result /></window.DCArtboard>
+        <window.DCArtboard id="s4" label="04 · Visor 3D"     width={390} height={844}><ThreeD /></window.DCArtboard>
+        <window.DCArtboard id="s5" label="05 · Outfits"      width={390} height={844}><Outfits /></window.DCArtboard>
+        <window.DCArtboard id="s6" label="06 · Perfil"       width={390} height={844}><Profile /></window.DCArtboard>
+      </window.DCSection>
+    </window.DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

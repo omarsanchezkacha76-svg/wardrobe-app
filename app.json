@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "Wardrobe",
+    "slug": "wardrobe-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "wardrobeapp",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.yourname.wardrobeapp",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Used to scan clothing labels and capture item photos",
+        "NSPhotoLibraryUsageDescription": "Used to select photos of your clothing items",
+        "NSPhotoLibraryAddUsageDescription": "Used to save outfit preview images"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.yourname.wardrobeapp",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Wardrobe to access your camera to scan labels and capture clothing photos"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Wardrobe to access your photo library to add clothing items"
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow Wardrobe to save outfit photos",
+          "savePhotosPermission": "Allow Wardrobe to save outfit photos",
+          "isAccessMediaLocationEnabled": true
+        }
+      ],
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
